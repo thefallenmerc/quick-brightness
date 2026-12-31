@@ -6,7 +6,7 @@
 
 **Control your external monitor’s brightness with <kbd>Win</kbd> + <kbd>A</kbd> on Windows 11.**
 
-[**Download QuickBrightness.exe**](https://quickbrightness.singhstack.in/QuickBrightness.exe) · [Try the interactive demo](https://quickbrightness.singhstack.in/) · [GitHub Releases](https://github.com/thefallenmerc/quick-brightness/releases)
+[**Download QuickBrightness.exe**](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe) · [Try the interactive demo](https://quickbrightness.singhstack.in/) · [Release notes · v1.0.0](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.0)
 
 Windows 11 · Single executable · No installer · No administrator access required
 
@@ -23,7 +23,7 @@ Quick Brightness places a slider just above Windows Quick Settings. Drag it to c
 ## Get started
 
 1. **Check your monitor.** Open its physical settings menu and enable **DDC/CI** if the option is available.
-2. **[Download QuickBrightness.exe](https://quickbrightness.singhstack.in/QuickBrightness.exe)** and save it somewhere permanent, such as a QuickBrightness folder in Documents. The Start menu shortcut points to this file.
+2. **[Download QuickBrightness.exe](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe)** and save it somewhere permanent, such as a QuickBrightness folder in Documents. The Start menu shortcut points to this file.
 3. **Run it once.** The brightness card opens and Quick Brightness adds a shortcut to your Start menu. There’s no installer or extra tray icon.
 4. **Press <kbd>Win</kbd> + <kbd>A</kbd>** or click the network and volume area of the taskbar. Drag the slider above Quick Settings. You can also search Start for **Quick Brightness** to open the card on its own.
 
@@ -66,8 +66,9 @@ The keyboard shortcuts below work when the standalone card has focus.
 
 ## Downloads and releases
 
-- **[Current Windows build](https://quickbrightness.singhstack.in/QuickBrightness.exe)** — the ready-to-run app. You don’t need to download the repository.
-- **[GitHub Releases](https://github.com/thefallenmerc/quick-brightness/releases)** — versioned downloads and release notes will appear here when published. Until the first tagged release, use the direct download above.
+- **[Download QuickBrightness.exe](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe)** — the latest stable Windows build. Choose the executable under **Assets** if downloading from a release page.
+- **[Quick Brightness v1.0.0](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.0)** — first stable release, with setup instructions and the SHA-256 checksum. [Download v1.0.0 directly](https://github.com/thefallenmerc/quick-brightness/releases/download/v1.0.0/QuickBrightness.exe).
+- **[All releases](https://github.com/thefallenmerc/quick-brightness/releases)** — browse versioned downloads and release notes.
 - **[Change history](https://github.com/thefallenmerc/quick-brightness/commits/main/)** — see what changed on the main branch.
 
 **To update**, open the cog and choose **Quit app**. Replace the old executable with the new one in the same folder, then run it. Keeping the same path preserves the shortcuts.
