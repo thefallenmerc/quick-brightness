@@ -1,22 +1,132 @@
-﻿# Quick Brightness
+<div align="center">
 
-[Download for Windows 11](https://quickbrightness.singhstack.in/QuickBrightness.exe) · [Homepage](https://quickbrightness.singhstack.in)
+<img src="site/icon.svg" alt="" width="76">
 
-Quick Brightness adds a separate brightness card above Windows Quick Settings. It controls external monitors through DDC/CI. The Windows executable is unsigned.
+# Quick Brightness
 
-Run QuickBrightness.exe from a permanent folder. The first launch adds Quick Brightness to the current user's Start menu. Run the same file again to reopen the slider. Only one instance runs at a time.
+**Control your external monitor’s brightness with <kbd>Win</kbd> + <kbd>A</kbd> on Windows 11.**
 
-* Open Quick Settings using Win + A or the network and volume area. The utility watches for the English Windows shell panel and positions a separate slider above it. The card follows the visible panel and closes when it loses focus. If there is too little space above it, use the standalone Start menu view. Windows updates can change panel detection.
-* Search Start for Quick Brightness to open the slider independently on the primary screen. Use the mouse, or use Left and Right while focused. Escape dismisses it.
-* Click the cog by the brightness percentage in either view for Refresh, Start with Windows (optional), or Close. Close returns to brightness. The separate Quit app button at the bottom stops the utility. Start with Windows adds a per-user shortcut that runs quietly at sign-in. In standalone mode, press Ctrl+, to open settings, Space to toggle startup, and Escape to go back. With multiple extended displays, open the top selector to choose a monitor. The last selection is stored in %LOCALAPPDATA%\QuickBrightness\monitor.txt. When disconnected, the preferred display is remembered and the slider temporarily follows the local screen. Mirrored displays share a single Windows screen. In standalone mode use F4, arrows and Enter to select. Scroll longer lists. DDC/CI must be enabled in the monitor menu.
-* To remove it, turn off Start with Windows, choose Quit app, remove Quick Brightness.lnk from shell:Programs and delete the executable.
+[**Download QuickBrightness.exe**](https://quickbrightness.singhstack.in/QuickBrightness.exe) · [Try the interactive demo](https://quickbrightness.singhstack.in/) · [GitHub Releases](https://github.com/thefallenmerc/quick-brightness/releases)
 
-No service, registry writes, administrator privileges or additional runtime download required on Windows 11. Build from source with build.ps1 using Windows PowerShell and the included Windows .NET Framework compiler.
+Windows 11 · Single executable · No installer · No administrator access required
 
+</div>
 
+Quick Brightness places a slider just above Windows Quick Settings. Drag it to change the monitor’s own brightness through DDC/CI, the connection that lets your PC control the display. You can also open the slider directly from Start.
 
-## Website and release
-The site directory is the static document root. To rebuild, run .\build.ps1 -Output site\QuickBrightness.exe and check the download size on the page. Run .\test.ps1 for app tests. With Playwright and Chrome installed, node check.cjs runs the browser tests. To regenerate the Windows icon after editing site/icon.svg, run node check.cjs --icon before building. Cloudflare publishes the contents of site on pushes to main. Commit the rebuilt site/QuickBrightness.exe with app changes. Use Compress-Archive -Path site\* -DestinationPath release\QuickBrightness-site.zip -Force for the deployment package.
+| Adjust brightness | Choose whether to launch at sign-in |
+|:---:|:---:|
+| ![Website demo showing the brightness slider at 72% beside a settings cog](docs/images/brightness.png) | ![Website demo showing Start with Windows, Close and Quit app](docs/images/settings.png) |
 
+*These screenshots show the [website demo](https://quickbrightness.singhstack.in/). Its controls only affect the preview.*
 
+## Get started
 
+1. **Check your monitor.** Open its physical settings menu and enable **DDC/CI** if the option is available.
+2. **[Download QuickBrightness.exe](https://quickbrightness.singhstack.in/QuickBrightness.exe)** and save it somewhere permanent, such as a QuickBrightness folder in Documents. The Start menu shortcut points to this file.
+3. **Run it once.** The brightness card opens and Quick Brightness adds a shortcut to your Start menu. There’s no installer or extra tray icon.
+4. **Press <kbd>Win</kbd> + <kbd>A</kbd>** or click the network and volume area of the taskbar. Drag the slider above Quick Settings. You can also search Start for **Quick Brightness** to open the card on its own.
+
+> [!NOTE]
+> The Windows executable is unsigned, so Windows may show an unknown publisher warning. You can [build it from source](#build-from-source) if you prefer.
+
+## Choose a monitor and manage settings
+
+| Monitor picker | App settings |
+|:---:|:---:|
+| ![Sample extended displays with LG QHD selected and Studio Display available](picker-preview.png) | ![App settings with Close in the header and Quit app at the bottom](docs/images/app-settings.png) |
+
+**Multiple displays.** In Extend mode, use the dropdown above the slider to choose a monitor. The app remembers your choice. If you unplug that monitor, the slider temporarily controls an available display. Mirrored monitors share one Windows screen.
+
+**Settings.** Click the cog beside the brightness percentage in either view.
+
+| Control | What it does |
+| --- | --- |
+| Start with Windows | Opens the app quietly at sign-in. Off by default. |
+| Refresh | Reads the monitor’s current brightness again. |
+| Close × | Returns to the slider and keeps the app running. |
+| Quit app | Stops Quick Brightness. Open it again from Start to resume. |
+
+<details>
+<summary><strong>Keyboard and mouse controls</strong></summary>
+
+The keyboard shortcuts below work when the standalone card has focus.
+
+| Action | Control |
+| --- | --- |
+| Adjust brightness by one percentage point | <kbd>←</kbd> or <kbd>→</kbd> |
+| Adjust by five percentage points | Scroll over the slider |
+| Open the monitor picker | <kbd>F4</kbd> or <kbd>Alt</kbd> + <kbd>↓</kbd> |
+| Select a monitor | <kbd>↑</kbd> or <kbd>↓</kbd>, then <kbd>Enter</kbd> |
+| Open or close settings | <kbd>Ctrl</kbd> + <kbd>,</kbd> |
+| Toggle startup in settings | <kbd>Space</kbd> or <kbd>Enter</kbd> |
+| Go back or dismiss the card | <kbd>Esc</kbd> |
+
+</details>
+
+## Downloads and releases
+
+- **[Current Windows build](https://quickbrightness.singhstack.in/QuickBrightness.exe)** — the ready-to-run app. You don’t need to download the repository.
+- **[GitHub Releases](https://github.com/thefallenmerc/quick-brightness/releases)** — versioned downloads and release notes will appear here when published. Until the first tagged release, use the direct download above.
+- **[Change history](https://github.com/thefallenmerc/quick-brightness/commits/main/)** — see what changed on the main branch.
+
+**To update**, open the cog and choose **Quit app**. Replace the old executable with the new one in the same folder, then run it. Keeping the same path preserves the shortcuts.
+
+## Troubleshooting
+
+<details>
+<summary><strong>The card doesn’t appear above Quick Settings</strong></summary>
+
+Open **Quick Brightness** from Start. If the app was already running, this brings back the standalone slider. The attached card relies on English Windows 11 panel titles and needs room above the panel. A Windows update or display scaling change can affect placement. The standalone slider works independently.
+
+</details>
+
+<details>
+<summary><strong>The slider can’t read or change brightness</strong></summary>
+
+Check that you selected the right monitor and that DDC/CI is enabled in its menu. Choose **Refresh**. If you use a dock, adapter or KVM switch, try connecting the display directly over HDMI or DisplayPort. Some connections don’t pass monitor control commands through.
+
+</details>
+
+<details>
+<summary><strong>The app no longer starts at sign-in</strong></summary>
+
+Run the executable from its permanent location. Open settings, switch **Start with Windows** off, then on again to recreate the shortcut for your account.
+
+</details>
+
+Still having trouble? [Open an issue](https://github.com/thefallenmerc/quick-brightness/issues/new) with your Windows version, monitor model, connection type and what happened.
+
+## Uninstall
+
+1. Open settings, turn off **Start with Windows**, then choose **Quit app**.
+2. Delete the executable. Press <kbd>Win</kbd> + <kbd>R</kbd>, enter `shell:Programs`, and delete the **Quick Brightness** shortcut.
+3. To forget the saved monitor preference, remove `%LOCALAPPDATA%\QuickBrightness\monitor.txt`.
+
+## Build from source
+
+<details>
+<summary><strong>Windows build, tests and website deployment</strong></summary>
+
+From the repository root, run these commands in PowerShell on 64-bit Windows 11. The build uses the .NET Framework compiler included with Windows.
+
+```powershell
+.\build.ps1
+.\test.ps1
+.\QuickBrightness.exe
+```
+
+Run `.\test.ps1 -hardware` to include the display readback and settings checks. The startup tests use a temporary shortcut.
+
+For a website release, run `.\build.ps1 -Output site\QuickBrightness.exe` and check the download size shown in `site/index.html`. Commit the rebuilt executable with the source changes. Cloudflare Pages publishes the contents of `site/` from `main` to [quick-brightness.pages.dev](https://quick-brightness.pages.dev/). The custom domain currently uses a separate direct-upload project.
+
+With Node.js, Playwright and Chrome installed, run `node check.cjs` to check the responsive layouts, preview controls and download. To regenerate the Windows icon after editing `site/icon.svg`, run `node check.cjs --icon` before building.
+
+To prepare a direct upload, create the `release` folder and package only the website files.
+
+```powershell
+New-Item -ItemType Directory -Force release
+Compress-Archive -Path site\* -DestinationPath release\QuickBrightness-site.zip -Force
+```
+
+</details>
