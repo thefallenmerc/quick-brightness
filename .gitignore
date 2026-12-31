@@ -1,0 +1,6 @@
+/*.exe
+/release/
+*.log
+node_modules/
+.wrangler/
+.env*
