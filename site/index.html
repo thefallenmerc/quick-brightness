@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Control the hardware brightness of your external monitors from Windows 11 Quick Settings with Quick Brightness.">
+<title>Quick Brightness — External monitor controls for Windows 11</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">Quick Brightness</a>
+<nav><a href="#features">Features</a><a href="#setup">How it works</a><a href="#faq">FAQ</a></nav>
+<a class="small" download href="QuickBrightness.exe">Download <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</header>
+<main>
+<section class="hero wrap">
+<div class="copy">
+<div class="eyebrow"><i></i> Windows 11 utility</div>
+<h1>Brightness at<br>your <em>fingertips.</em></h1>
+<p>Adjust your external monitor’s brightness right above Windows Quick Settings. No more reaching for buttons behind your screen.</p>
+<a class="cta" download href="QuickBrightness.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 0h9.2v9.2H0zm10.8 0H20v9.2h-9.2zM0 10.8h9.2V20H0zm10.8 0H20V20h-9.2z"/></svg>Download for Windows</a>
+<div class="meta">73 KB <b>·</b> Single .exe <b>·</b> No installer</div>
+</div>
+<div class="demo">
+<div class="monitor">
+<div class="screen">
+<div class="scene"><canvas width="1500" height="844" aria-hidden="true"></canvas></div>
+<div class="flyout">
+<div class="readout"><label for="light">Brightness</label><output for="light">72%</output><button class="gear" aria-label="Preview settings" title="Settings" aria-controls="settings"><svg viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2 .9-2.2-1.2-2.1 2.6 1.3 2.1-.8 2-2 .6v3l2.5.6.9 1.8-1 2.1 2.6 2 2-1.3 1.8.6.6 2h3l.6-2.4 1.8-.9 2.2 1 2.1-2.4-1.3-2 .7-2 2.3-.6v-3l-2.5-.6-.9-1.8 1-2.1-2.6-2-2 1.3-1.8-.6L13 2z"/><circle cx="12" cy="12" r="3.6"/></svg></button></div>
+<div class="slider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><input id="light" aria-label="Preview brightness" type="range" min="0" max="100" value="72"></div>
+<div id="settings" hidden>
+<button class="return" aria-label="Back to brightness"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Settings</button>
+<button class="close-demo">Close ×</button>
+<button class="startup" role="switch" aria-checked="false" aria-label="Start with Windows preview">Start with Windows <span>Off</span><i></i></button>
+<div class="quit-row"><button class="quit-demo">⏻ &nbsp;Quit app</button><small>Preview only</small></div>
+</div>
+</div>
+</div>
+<div class="neck"></div><div class="foot"></div>
+</div>
+<div class="hint">Try the slider <svg viewBox="0 0 58 48"><path d="M2 40Q45 50 49 5M39 14 49 4l6 13"/></svg></div>
+</div>
+</section>
+<section class="features wrap" id="features" aria-label="Features">
+<article><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="21" rx="4"/><path d="M7 11h1m5 0h1m5 0h1m4 0h1M7 16h1m5 0h1m5 0h1m4 0h1M11 21h10"/></svg><h2>One shortcut away</h2><p>Press <kbd>Win</kbd> + <kbd>A</kbd> or click the volume icon to bring up the brightness slider.</p></article>
+<article><svg viewBox="0 0 32 32"><rect x="2" y="10" width="21" height="15" rx="2"/><path d="M8 29h9m-5-4v4M10 6V5q0-2 2-2h16q2 0 2 2v12q0 2-2 2h-1"/></svg><h2>Multiple monitors</h2><p>Pick a display from the dropdown. Quick Brightness remembers your last choice.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M16 2v12M9 6a12 12 0 1 0 14 0"/></svg><h2>Start with Windows</h2><p>Turn on automatic launch from the settings cog. The slider is ready when you sign in, without an extra tray icon.</p></article>
+</section>
+<section class="info wrap" id="setup">
+<div><div class="eyebrow">Getting started</div><h2>How it works</h2></div>
+<ol><li><strong>Save the app somewhere permanent.</strong> Run QuickBrightness.exe once. It adds a shortcut to your Start menu.</li>
+<li><strong>Open Quick Settings.</strong> Press Win + A, then drag the slider above the panel. With multiple displays, select one first.</li>
+<li><strong>Make it available at sign-in.</strong> Select the cog beside the brightness percentage and turn on “Start with Windows” to launch quietly at sign-in. You can try the toggle in the preview above.</li></ol>
+</section>
+<section class="info wrap" id="faq">
+<div><div class="eyebrow">FAQ</div><h2>Good to know</h2></div>
+<div>
+<details><summary>Will it work with my monitor?</summary><p>Use an external monitor that supports DDC/CI and enable it in the monitor’s own menu. Some docks and adapters block DDC/CI. Try a direct HDMI or DisplayPort connection. Mirrored displays share one Windows screen.</p></details>
+<details><summary>Does it change the actual backlight?</summary><p>Yes. The app sends a hardware brightness command to your monitor. The slider on this page only adjusts the illustration.</p></details>
+<details><summary>What if the slider doesn’t appear?</summary><p>Open Quick Brightness from Start. The separate card above Quick Settings relies on English Windows 11 panel titles and available screen space. Windows updates can affect detection.</p></details>
+<details><summary>What should I know before downloading?</summary><p>This is an unsigned Windows executable. Windows may display a publisher warning. The app saves your monitor preference locally and requires no online account.</p></details>
+<details><summary>Does the startup toggle change my PC?</summary><p>The website preview only demonstrates the switch. In the Windows app, turning it on adds a shortcut to your personal Startup folder. Turning it off removes the shortcut. The preference is off by default.</p></details>
+<details><summary>How do I close settings without quitting?</summary><p>Choose Close × to return to the brightness slider. The separate Quit app button at the bottom stops Quick Brightness until you open it again.</p></details>
+<details><summary>How do I remove it?</summary><p>Select the settings cog, turn off “Start with Windows” and choose “Quit app”. Delete the executable and its Start menu shortcut. You can also remove the QuickBrightness folder in %LocalAppData%.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="icon.svg" width="28" height="28" alt="">Quick Brightness</a><a href="#">Back to top ↑</a></footer>
+</body></html>
+
+
