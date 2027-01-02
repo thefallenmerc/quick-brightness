@@ -9,6 +9,10 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Win32;
 
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyProduct("Quick Brightness")]
+
 partial class QuickBrightness : Form {
     const string Title = "Quick Brightness";
     [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
@@ -113,11 +117,11 @@ partial class QuickBrightness : Form {
         pen.LineJoin=LineJoin.Round;
         g.DrawPolygon(pen,vertices);g.DrawEllipse(pen,x-2.8f,y-2.8f,5.6f,5.6f);
     }
-    IntPtr last, panel;
+    IntPtr panel;
     bool manual,drag,busy,dark,hadFocus;
-    int retry, generation;
+    int generation;
     bool measuring;
-    DateTime measureAfter;
+    DateTime measureAfter,showAfter;
     Rectangle measured;
     static bool diagnostics;
     static void TraceLayout(string message){
@@ -207,17 +211,36 @@ partial class QuickBrightness : Form {
         Activate();
         if(diagnostics)verifyAt=DateTime.UtcNow.AddSeconds(13);
     }
+    [DllImport("user32",CharSet=CharSet.Unicode)] static extern IntPtr FindWindow(string cls,string caption);
+    [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(IntPtr h,int attr,out int value,int length);
+    [DllImport("user32")] static extern bool SetWindowPos(IntPtr h,IntPtr after,int x,int y,int width,int height,uint flags);
+    static readonly string[] PanelTitles={"Control Center","Quick Settings","ControlCenter","QuickSettings","Action Center"};
+    static bool OnDesktop(IntPtr h){
+        int cloaked;
+        return h!=IntPtr.Zero && IsWindowVisible(h) &&
+            (DwmGetWindowAttribute(h,14,out cloaked,4)!=0 || cloaked==0);
+    }
+    static IntPtr FindPanel(IntPtr foreground){
+        if(OnDesktop(foreground) && QuickPanel(foreground))return foreground;
+        // Win + A can show a shell flyout without making it the foreground window.
+        foreach(string caption in PanelTitles){
+            IntPtr h=FindWindow(null,caption);
+            if(h!=foreground && OnDesktop(h) && QuickPanel(h))return h;
+        }
+        return IntPtr.Zero;
+    }
     static bool QuickPanel(IntPtr h) {
         if(h==IntPtr.Zero)return false;
+        var b=new StringBuilder(128);GetWindowText(h,b,b.Capacity);
+        string title=b.ToString().Replace(" ","").ToLowerInvariant();
+        if(title!="controlcenter" && title!="quicksettings" && title!="actioncenter")return false;
         int pid;GetWindowThreadProcessId(h,out pid);
         try {
             using(var proc=Process.GetProcessById(pid)){
                 string name=proc.ProcessName;
                 if(name!="ShellHost" && name!="ShellExperienceHost" && name!="explorer" && name!="ControlCenter")return false;
             }
-            var b=new StringBuilder(128);GetWindowText(h,b,b.Capacity);
-            string title=b.ToString().Replace(" ","").ToLowerInvariant();
-            return title=="controlcenter" || title=="quicksettings" || title=="actioncenter";
+            return true;
         } catch(ArgumentException){return false;} catch(InvalidOperationException){return false;} catch(System.ComponentModel.Win32Exception){return false;}
     }
     void Detach(){
@@ -236,7 +259,7 @@ partial class QuickBrightness : Form {
             catch(Exception ex){TraceLayout(ex.GetType().Name);}
             try{BeginInvoke((Action)delegate {
                 measuring=false;
-                if(token!=generation || target!=GetForegroundWindow())return;
+                if(token!=generation || target!=panel || !OnDesktop(target))return;
                 if(result.IsEmpty)result=measured.IsEmpty?PanelLayout.DefaultPanel(work,dpi):measured;
                 if(result!=measured)TraceLayout("host "+host+" panel "+result+" dpi "+dpi);
                 measured=result;
@@ -247,13 +270,13 @@ partial class QuickBrightness : Form {
     void Follow(){
         if(manual && drag)return;
         IntPtr h=GetForegroundWindow();
-        if(panel!=IntPtr.Zero && (h!=panel || !IsWindowVisible(panel)))Detach();
-        if(h!=last){retry=3;last=h;}
-        if(panel==IntPtr.Zero && retry>0){
-            retry--;
-            if(QuickPanel(h) && IsWindowVisible(h)){
-                Hide();manual=false;UpdateStyles();panel=h;generation++;
-                timer.Interval=32;measureAfter=DateTime.UtcNow.AddMilliseconds(110);
+        if(panel!=IntPtr.Zero && !OnDesktop(panel))Detach();
+        if(panel==IntPtr.Zero){
+            IntPtr found=FindPanel(h);
+            if(found!=IntPtr.Zero){
+                Hide();manual=false;UpdateStyles();panel=found;generation++;
+                timer.Interval=32;measureAfter=DateTime.UtcNow.AddMilliseconds(90);
+                showAfter=measureAfter.AddMilliseconds(140);
             }
         }
         if(panel!=IntPtr.Zero){
@@ -268,8 +291,10 @@ partial class QuickBrightness : Form {
             var host=Rectangle.FromLTRB(r.l,r.t,r.r,r.b);
             scale=GetDpiForWindow(panel)/96f;
             if(scale<=0)return;
-            Measure(Screen.FromRectangle(host).WorkingArea,host);
-            if(!measured.IsEmpty)Display(measured,!Visible);
+            var work=Screen.FromRectangle(host).WorkingArea;
+            Measure(work,host);
+            if(!measured.IsEmpty || DateTime.UtcNow>=showAfter)
+                Display(PanelLayout.Anchor(measured,work,scale),!Visible);
             return;
         }
         if(!Visible)return;
@@ -311,6 +336,7 @@ partial class QuickBrightness : Form {
         DwmSetWindowAttribute(Handle,2,ref disableNonClient,4);
         DwmSetWindowAttribute(Handle,33,ref corners,4);
         Read();Show();
+        if(!manual)SetWindowPos(Handle,new IntPtr(-1),0,0,0,0,0x0013);
     }
 
     // Serialize DDC transactions. Retain only the newest target during a drag.
@@ -493,14 +519,3 @@ partial class QuickBrightness : Form {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-

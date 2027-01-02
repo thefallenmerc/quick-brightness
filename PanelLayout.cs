@@ -44,6 +44,13 @@ static class PanelLayout {
         int w=(int)Math.Round(360*dpi), h=(int)Math.Round(335*dpi);
         return new Rectangle(work.Right-inset-w,work.Bottom-inset-h,w,h);
     }
+    public static Rectangle Anchor(Rectangle measured,Rectangle work,float dpi){
+        // The accessibility tree can be unavailable or report the full shell host.
+        if(measured.IsEmpty || measured.Width<250*dpi || measured.Width>450*dpi ||
+           measured.Top<work.Top+77*dpi || measured.Bottom>work.Bottom+10*dpi)
+            return DefaultPanel(work,dpi);
+        return measured;
+    }
     public static Rectangle Place(Rectangle anchor,Rectangle work,float dpi,bool standalone){
         int gap=(int)Math.Round((standalone?8:3)*dpi);
         int width=Math.Min(work.Width,standalone?(int)(360*dpi):anchor.Width);
@@ -54,4 +61,3 @@ static class PanelLayout {
         return new Rectangle(Math.Max(work.Left,Math.Min(work.Right-width,x)),y,width,height);
     }
 }
-

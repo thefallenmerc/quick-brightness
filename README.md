@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="site/icon.svg" alt="" width="76">
 
@@ -6,7 +6,7 @@
 
 **Control your external monitor’s brightness with <kbd>Win</kbd> + <kbd>A</kbd> on Windows 11.**
 
-[**Download QuickBrightness.exe**](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe) · [Try the interactive demo](https://quickbrightness.singhstack.in/) · [Release notes · v1.0.0](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.0)
+[**Download QuickBrightness.exe**](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe) · [Try the interactive demo](https://quickbrightness.singhstack.in/) · [Release notes · v1.0.1](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.1)
 
 Windows 11 · Single executable · No installer · No administrator access required
 
@@ -67,6 +67,7 @@ The keyboard shortcuts below work when the standalone card has focus.
 ## Downloads and releases
 
 - **[Download QuickBrightness.exe](https://github.com/thefallenmerc/quick-brightness/releases/latest/download/QuickBrightness.exe)** — the latest stable Windows build. Choose the executable under **Assets** if downloading from a release page.
+- **[Quick Brightness v1.0.1](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.1)** — fixes missing brightness controls when opening Quick Settings with Win + A. [Download v1.0.1 directly](https://github.com/thefallenmerc/quick-brightness/releases/download/v1.0.1/QuickBrightness.exe).
 - **[Quick Brightness v1.0.0](https://github.com/thefallenmerc/quick-brightness/releases/tag/v1.0.0)** — first stable release, with setup instructions and the SHA-256 checksum. [Download v1.0.0 directly](https://github.com/thefallenmerc/quick-brightness/releases/download/v1.0.0/QuickBrightness.exe).
 - **[All releases](https://github.com/thefallenmerc/quick-brightness/releases)** — browse versioned downloads and release notes.
 - **[Change history](https://github.com/thefallenmerc/quick-brightness/commits/main/)** — see what changed on the main branch.
