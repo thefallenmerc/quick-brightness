@@ -120,11 +120,11 @@ From the repository root, run these commands in PowerShell on 64-bit Windows 11.
 
 Run `.\test.ps1 -hardware` to include the display readback and settings checks. The startup tests use a temporary shortcut.
 
-For a website release, run `.\build.ps1 -Output site\QuickBrightness.exe` and check the download size shown in `site/index.html`. Commit the rebuilt executable with the source changes. Cloudflare Pages publishes the contents of `site/` from `main` to [quick-brightness.pages.dev](https://quick-brightness.pages.dev/). The custom domain currently uses a separate direct-upload project.
+For a website release, run `.\build.ps1 -Output site\QuickBrightness.exe` and check the download size shown in `site/index.html`. Commit the rebuilt executable with the source changes. Cloudflare Pages publishes the contents of `site/` from `main` to [quickbrightness.singhstack.in](https://quickbrightness.singhstack.in/) and [quick-brightness.pages.dev](https://quick-brightness.pages.dev/). Publishing a GitHub release by itself does not trigger deployment.
 
 With Node.js, Playwright and Chrome installed, run `node check.cjs` to check the responsive layouts, preview controls and download. To regenerate the Windows icon after editing `site/icon.svg`, run `node check.cjs --icon` before building.
 
-To prepare a direct upload, create the `release` folder and package only the website files.
+For an optional offline copy, create the `release` folder and package only the website files.
 
 ```powershell
 New-Item -ItemType Directory -Force release
